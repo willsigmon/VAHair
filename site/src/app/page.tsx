@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import { getHomepageStylists } from '@/lib/data/stylists';
 import PriceList from '@/components/PriceList';
@@ -33,20 +34,20 @@ export default function HomePage() {
 
         {/* Content */}
         <div className="hero-copy relative z-10 text-center px-6 max-w-5xl">
-          <p className="text-lg md:text-xl tracking-widest uppercase mb-6 animate-fade-up hero-text-shadow" style={{ animationDelay: '0.2s' }}>
+          <p className="text-lg md:text-xl tracking-widest uppercase mb-6 hero-text-shadow">
             Rolesville, NC
           </p>
-          <h1 className="display-xl mb-6 animate-fade-up hero-text-shadow leading-[0.9]" style={{ animationDelay: '0.4s', fontFamily: 'var(--font-display)' }}>
+          <h1 className="display-xl mb-6 hero-text-shadow leading-[0.9]" style={{ fontFamily: 'var(--font-display)' }}>
             <span className="italic font-light">If it makes you</span><br />
             <span className="font-medium">feel beautiful</span>
           </h1>
-          <p className="text-4xl md:text-6xl font-light tracking-wide mb-12 animate-fade-up" style={{ animationDelay: '0.6s', fontFamily: 'var(--font-display)' }}>
-            <span className="hero-signoff" >Do it.</span>
+          <p className="text-4xl md:text-6xl font-light tracking-wide mb-12" style={{ fontFamily: 'var(--font-display)' }}>
+            <span className="hero-signoff">Do it.</span>
           </p>
-          <div className="animate-fade-up" style={{ animationDelay: '0.8s' }}>
-            <a href="/book" className="btn btn-primary btn-hero-cta bg-[var(--color-cream)] text-[var(--color-charcoal)] border-[var(--color-cream)] hover:bg-[var(--color-gold)] hover:border-[var(--color-gold)] text-base px-8 py-4">
+          <div>
+            <Link href="/book" className="btn btn-primary btn-hero-cta bg-[var(--color-cream)] text-[var(--color-charcoal)] border-[var(--color-cream)] hover:bg-[var(--color-gold)] hover:border-[var(--color-gold)] text-base px-8 py-4">
               Book Now
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -92,9 +93,9 @@ export default function HomePage() {
               ]}
             />
 
-            <a href="/services" className="btn btn-outline mt-12">
+            <Link href="/services" className="btn btn-outline mt-12">
               View Full Menu
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -196,8 +197,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section Transition */}
-      <div className="h-24 bg-gradient-to-b from-[var(--color-charcoal)] to-[var(--color-cream-dark)]" />
+      {/* Feathered Editorial Seam */}
+      <div className="scene-band" aria-hidden="true" />
 
       {/* Instagram Section */}
       <section className="py-24 px-6 bg-[var(--color-cream-dark)]">
@@ -222,10 +223,7 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-32 px-6 text-center bg-gradient-to-b from-[var(--color-cream-dark)] to-[var(--color-cream)] relative overflow-hidden">
-        {/* Ambient gold glow background */}
-        <div className="absolute inset-0 pointer-events-none">
-        </div>
+      <section className="cta-sunlight-band py-32 px-6 text-center relative overflow-hidden">
         <div className="max-w-3xl mx-auto relative" data-reveal>
           <div className="divider mx-auto mb-8" />
           <h2 className="display-lg mb-8 text-balance" style={{ fontFamily: 'var(--font-display)' }}>
@@ -234,9 +232,9 @@ export default function HomePage() {
           <p className="text-xl text-[var(--color-taupe)] mb-12 max-w-xl mx-auto">
             Book your appointment today and let us help you feel beautiful.
           </p>
-          <a href="/book" className="btn btn-primary text-base px-10 py-4">
+          <Link href="/book" className="btn btn-primary text-base px-10 py-4">
             Book Your Appointment
-          </a>
+          </Link>
         </div>
       </section>
     </>

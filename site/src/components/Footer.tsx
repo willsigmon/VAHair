@@ -1,3 +1,6 @@
+import Link from 'next/link';
+import { SALON } from '@/lib/salon';
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -10,9 +13,9 @@ export default function Footer() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-5">
-            <h3 className="text-3xl mb-6" style={{ fontFamily: 'var(--font-display)' }}>
-              Virginia Page & Co.
-            </h3>
+            <p className="text-3xl mb-6" style={{ fontFamily: 'var(--font-display)' }}>
+              Virginia Page &amp; Co.
+            </p>
             <p className="text-[var(--color-taupe)] max-w-sm leading-relaxed mb-8">
               Where every client leaves feeling confident, beautiful, and like the best version of themselves.
             </p>
@@ -46,36 +49,36 @@ export default function Footer() {
 
           {/* Links Column */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs tracking-widest uppercase text-[var(--color-taupe)] mb-6">Navigate</h4>
-            <nav className="space-y-3">
-              <a href="/about" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">About</a>
-              <a href="/services" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Services</a>
-              <a href="/contact" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Contact</a>
-              <a href="/book" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Book Now</a>
+            <h2 className="text-xs tracking-widest uppercase text-[var(--color-taupe)] mb-6" style={{ fontFamily: 'var(--font-body)' }}>Navigate</h2>
+            <nav className="space-y-3" aria-label="Footer navigation">
+              <Link href="/about" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">About</Link>
+              <Link href="/services" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Services</Link>
+              <Link href="/contact" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Contact</Link>
+              <Link href="/book" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Book Now</Link>
             </nav>
           </div>
 
           {/* Contact Column */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs tracking-widest uppercase text-[var(--color-taupe)] mb-6">Contact</h4>
+            <h2 className="text-xs tracking-widest uppercase text-[var(--color-taupe)] mb-6" style={{ fontFamily: 'var(--font-body)' }}>Contact</h2>
             <div className="space-y-3 text-[var(--color-cream)]/80">
-              <a href="tel:9196718353" className="block hover:text-[var(--color-gold)] transition-colors">
-                (919) 671-8353
+              <a href={`tel:${SALON.phoneE164}`} className="block hover:text-[var(--color-gold)] transition-colors">
+                {SALON.phoneDisplay}
               </a>
-              <a href="mailto:vacohairstudio@gmail.com" className="block hover:text-[var(--color-gold)] transition-colors">
-                vacohairstudio@gmail.com
+              <a href={`mailto:${SALON.email}`} className="block hover:text-[var(--color-gold)] transition-colors">
+                {SALON.email}
               </a>
               <p className="pt-2">
-                104 South Main Street<br />
-                Rolesville, NC 27571
+                {SALON.address.street}<br />
+                {SALON.address.city}, {SALON.address.region} {SALON.address.postalCode}
               </p>
             </div>
           </div>
 
           {/* Hours Column */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs tracking-widest uppercase text-[var(--color-taupe)] mb-6">Hours</h4>
-            <div className="space-y-2 text-sm text-[var(--color-cream)]/80">
+            <h2 className="text-xs tracking-widest uppercase text-[var(--color-taupe)] mb-6" style={{ fontFamily: 'var(--font-body)' }}>Hours</h2>
+            <div className="space-y-2 text-sm text-[var(--color-cream)]/80 tabular-nums">
               <p>Tue 9:30 AM – 5:00 PM</p>
               <p>Wed 9:30 AM – 5:00 PM</p>
               <p>Thu 9:30 AM – 4:00 PM</p>
@@ -90,11 +93,11 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-[var(--color-charcoal-light)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[var(--color-taupe)]">
-          <p>&copy; {currentYear} Virginia Page & Co. Hair Studio</p>
+          <p>&copy; {currentYear} {SALON.name}</p>
           <div className="flex items-center gap-4 text-xs">
-            <a href="/privacy" className="hover:text-[--color-gold] transition-colors">Privacy Policy</a>
-            <span className="text-[--color-charcoal-light]">|</span>
-            <a href="/terms" className="hover:text-[--color-gold] transition-colors">Terms of Service</a>
+            <Link href="/privacy" className="hover:text-[var(--color-gold)] transition-colors">Privacy Policy</Link>
+            <span className="text-[var(--color-charcoal-light)]" aria-hidden="true">|</span>
+            <Link href="/terms" className="hover:text-[var(--color-gold)] transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

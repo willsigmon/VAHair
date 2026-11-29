@@ -12,6 +12,13 @@ export default function AcuityScheduler({ src }: { src: string }) {
   const frameReady = useRef(false);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [prevSrc, setPrevSrc] = useState(src);
+
+  // Reset synchronously on src change so the loader renders on the same commit (no stale frame flash).
+  if (src !== prevSrc) {
+    setPrevSrc(src);
+    setStatus('loading');
+  }
 
   function finishLoading() {
     if (scriptReady.current && frameReady.current) {

@@ -30,7 +30,7 @@ export default function BookPage() {
       <section className="py-20 px-6 bg-[var(--color-cream-dark)]">
         <div className="book-notes max-w-5xl mx-auto">
           <div className="book-note">
-            <h3>Questions?</h3>
+            <h2>Questions?</h2>
             <p className="text-[var(--color-taupe)] mb-2">Give us a call</p>
             <a href="tel:9196718353" className="text-2xl hover:text-[var(--color-gold-dark)] transition-colors" style={{ fontFamily: 'var(--font-display)' }}>
               (919) 671-8353
@@ -38,7 +38,7 @@ export default function BookPage() {
           </div>
 
           <div className="book-note">
-            <h3>Location</h3>
+            <h2>Location</h2>
             <address className="text-[var(--color-taupe)] not-italic">
               104 South Main Street<br />
               Rolesville, NC 27571
@@ -46,7 +46,7 @@ export default function BookPage() {
           </div>
 
           <div className="book-note">
-            <h3>Cancellations</h3>
+            <h2>Cancellations</h2>
             <p className="text-[var(--color-taupe)]">
               Need to reschedule?<br />
               Use the link in your confirmation email.

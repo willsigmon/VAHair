@@ -117,6 +117,24 @@ export function getCurrentMonth(): string {
   return formatYMD(new Date()).slice(0, 7);
 }
 
+/** Get today's date in salon-local YYYY-MM-DD format */
+export function getTodayYMD(): string {
+  return formatYMD(new Date());
+}
+
+/** Get the month after a YYYY-MM string (defaults to current salon month) */
+export function getNextMonth(month: string = getCurrentMonth()): string {
+  const [yearStr, monthStr] = month.split('-');
+  const year = Number(yearStr);
+  const monthNum = Number(monthStr);
+  if (!Number.isInteger(year) || !Number.isInteger(monthNum) || monthNum < 1 || monthNum > 12) {
+    return getCurrentMonth();
+  }
+  const nextYear = monthNum === 12 ? year + 1 : year;
+  const nextMonth = monthNum === 12 ? 1 : monthNum + 1;
+  return `${nextYear}-${String(nextMonth).padStart(2, '0')}`;
+}
+
 // ─────────────────────────────────────────────────────────────
 // Data Transformations
 // ─────────────────────────────────────────────────────────────

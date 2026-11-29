@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Caveat, Cormorant_Garamond, Outfit } from 'next/font/google';
-import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import '../styles/global.css';
@@ -9,6 +8,7 @@ import '../styles/reviews-carousel.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ConversionTracking from '@/components/ConversionTracking';
+import RevealObserver from '@/components/RevealObserver';
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION } from '@/lib/seo';
 import { SALON } from '@/lib/salon';
 import WebMcpProvider from '@/components/agent/WebMcpProvider';
@@ -130,7 +130,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Structured Data */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
         />
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${handFont.variable} min-h-screen flex flex-col`}>
@@ -145,10 +147,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
         <Footer />
 
-        {/* Run DOM-enhancement scripts only after React hydration. */}
-        <Script src="/scripts/animations.js" strategy="afterInteractive" />
-        <Script src="/scripts/haptics.js" strategy="afterInteractive" />
-
+        <RevealObserver />
         <WebMcpProvider />
         <Analytics />
         <ConversionTracking />
