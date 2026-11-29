@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import PriceList from '@/components/PriceList';
 import { haircuts, colorServices, extras, alyssaLightening, alyssaColor, alyssaHaircuts, alyssaTreatments, alyssaExtensions } from '@/lib/data/services';
 import { SERVICE_FAQS } from '@/lib/data/faqs';
@@ -145,12 +146,12 @@ export default function ServicesPage() {
           <p className="text-lg text-[var(--color-cream)]/70 mb-10 max-w-2xl mx-auto leading-relaxed">
             All prices are subject to change per consultation before service. Final pricing may vary based on hair length, thickness, and condition.
           </p>
-          <a
+          <Link
             href="/book"
             className="btn btn-primary bg-[var(--color-cream)] text-[var(--color-charcoal)] border-[var(--color-cream)] hover:bg-[var(--color-gold)] hover:border-[var(--color-gold)] text-base px-10 py-4"
           >
             Book Your Appointment
-          </a>
+          </Link>
         </div>
       </section>
     </>

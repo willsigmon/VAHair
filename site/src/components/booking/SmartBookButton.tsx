@@ -36,7 +36,6 @@ export default function SmartBookButton({
         target="_blank"
         rel="noopener noreferrer"
         className={variantClasses[variant]}
-        data-magnetic
       >
         Book with {stylistName}
       </a>
