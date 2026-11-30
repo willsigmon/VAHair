@@ -1,9 +1,10 @@
 /**
  * GET /api/availability/dates?calendarId=<id>&appointmentTypeId=<id>&month=<YYYY-MM>
- * Returns available dates for a calendar view
+ * Returns available dates for an approved stylist calendar and public appointment type.
  */
 
 import { rateLimit } from '@/lib/api/rateLimit';
+import { VALID_CALENDAR_IDS } from '@/lib/data/stylists';
 import {
   getAvailableDates,
   isAcuityConfigured,
@@ -11,9 +12,12 @@ import {
   availabilityCacheKey,
   CacheTTL,
   getCurrentMonth,
+  PUBLIC_APPOINTMENT_TYPE_ID_SET,
   type AcuityAvailabilityDate,
   type ApiResponse,
 } from '@/lib/acuity';
+
+const VALID_CALENDAR_ID_SET = new Set<number>(VALID_CALENDAR_IDS);
 
 // CORS and security headers for API responses
 const corsHeaders = {
@@ -24,9 +28,20 @@ const corsHeaders = {
   'X-Content-Type-Options': 'nosniff',
 };
 
+const cdnCacheHeaders = {
+  ...corsHeaders,
+  'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+};
+
 // Handle CORS preflight
 export function OPTIONS() {
   return new Response(null, { status: 204, headers: corsHeaders });
+}
+
+function parseStrictPositiveInt(value: string): number | null {
+  if (!/^\d+$/.test(value)) return null;
+  const num = Number(value);
+  return Number.isSafeInteger(num) && num > 0 ? num : null;
 }
 
 export async function GET(request: Request) {
@@ -51,15 +66,14 @@ export async function GET(request: Request) {
     );
   }
 
-  const calendarIdNum = parseInt(calendarId, 10);
-  const appointmentTypeIdNum = parseInt(appointmentTypeId, 10);
+  const calendarIdNum = parseStrictPositiveInt(calendarId);
+  const appointmentTypeIdNum = parseStrictPositiveInt(appointmentTypeId);
 
-  // Comprehensive validation
   if (
-    isNaN(calendarIdNum) ||
-    isNaN(appointmentTypeIdNum) ||
-    calendarIdNum <= 0 ||
-    appointmentTypeIdNum <= 0
+    calendarIdNum === null ||
+    appointmentTypeIdNum === null ||
+    !VALID_CALENDAR_ID_SET.has(calendarIdNum) ||
+    !PUBLIC_APPOINTMENT_TYPE_ID_SET.has(appointmentTypeIdNum)
   ) {
     return new Response(
       JSON.stringify({ error: 'Invalid calendarId or appointmentTypeId' }),
@@ -122,7 +136,7 @@ export async function GET(request: Request) {
       } satisfies ApiResponse<AcuityAvailabilityDate[]>),
       {
         status: 200,
-        headers: corsHeaders,
+        headers: cdnCacheHeaders,
       }
     );
   } catch (error) {

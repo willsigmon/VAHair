@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import { FAQS } from '@/lib/data/faqs';
 import FaqList from '@/components/FaqList';
@@ -50,9 +51,9 @@ export default function FaqPage() {
             <a href="tel:9196718353" className="btn btn-primary text-base px-10 py-4">
               Call (919) 671-8353
             </a>
-            <a href="/contact" className="btn btn-outline text-base px-10 py-4">
+            <Link href="/contact" className="btn btn-outline text-base px-10 py-4">
               Contact Us
-            </a>
+            </Link>
           </div>
         </div>
       </section>

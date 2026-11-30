@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import ContactForm from '@/components/ContactForm';
 
@@ -125,9 +126,9 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mt-10">
-                  <a href="/book" className="btn btn-primary w-full justify-center">
+                  <Link href="/book" className="btn btn-primary w-full justify-center">
                     Book an Appointment
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -171,10 +172,7 @@ export default function ContactPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-32 px-6 text-center bg-gradient-to-b from-[var(--color-cream-dark)] to-[var(--color-cream)] relative overflow-hidden">
-        {/* Ambient gold glow background */}
-        <div className="absolute inset-0 pointer-events-none">
-        </div>
+      <section className="cta-sunlight-band py-32 px-6 text-center relative overflow-hidden">
         <div className="max-w-3xl mx-auto relative">
           <div className="divider mx-auto mb-8" />
           <h2 className="display-md mb-8 text-balance" style={{ fontFamily: 'var(--font-display)' }}>
@@ -183,9 +181,9 @@ export default function ContactPage() {
           <p className="text-xl text-[var(--color-taupe)] mb-12 max-w-xl mx-auto">
             Schedule your appointment online and let us help you feel beautiful.
           </p>
-          <a href="/book" className="btn btn-primary text-base px-10 py-4">
+          <Link href="/book" className="btn btn-primary text-base px-10 py-4">
             Book Your Appointment
-          </a>
+          </Link>
         </div>
       </section>
     </>

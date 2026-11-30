@@ -65,7 +65,7 @@ button[type="submit"] {
   text-transform: uppercase !important;
   font-size: 12px !important;
   padding: 12px 24px !important;
-  transition: all 0.3s ease !important;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease !important;
   box-shadow: none !important;
 }
 
@@ -190,7 +190,7 @@ a.back-link:hover {
   padding: 1rem !important;
   margin-bottom: 0.75rem !important;
   background: white !important;
-  transition: all 0.25s ease !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
   cursor: pointer !important;
 }
 
@@ -255,7 +255,7 @@ a.back-link:hover {
   border-radius: 12px !important;
   padding: 1.25rem !important;
   background: white !important;
-  transition: all 0.25s ease !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
 }
 
 .select-calendar:hover,
@@ -327,7 +327,7 @@ a.back-link:hover {
 .day {
   color: #2D2A26 !important;
   border-radius: 50% !important;
-  transition: all 0.2s ease !important;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
 }
 
 /* Available days */
@@ -383,7 +383,7 @@ a.back-link:hover {
   color: #2D2A26 !important;
   font-weight: 500 !important;
   text-align: center !important;
-  transition: all 0.2s ease !important;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
   cursor: pointer !important;
 }
 
@@ -428,7 +428,7 @@ a.back-link:hover {
   padding: 1rem !important;
   background: white !important;
   margin-bottom: 0.5rem !important;
-  transition: all 0.2s ease !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease !important;
 }
 
 .addon-item:hover {
@@ -484,7 +484,7 @@ select {
   font-size: 1rem !important;
   color: #2D2A26 !important;
   background: white !important;
-  transition: all 0.2s ease !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
   width: 100% !important;
 }
 
@@ -494,9 +494,20 @@ input[type="tel"]:focus,
 input[type="number"]:focus,
 textarea:focus,
 select:focus {
-  border-color: #C4A962 !important;
-  box-shadow: 0 0 0 3px rgba(196, 169, 98, 0.15) !important;
-  outline: none !important;
+  border-color: #76632B !important;
+  box-shadow: 0 0 0 3px rgba(118, 99, 43, 0.2) !important;
+}
+
+input[type="text"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="tel"]:focus-visible,
+input[type="number"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #76632B !important;
+  outline-offset: 2px !important;
 }
 
 /* Placeholder text */

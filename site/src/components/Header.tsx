@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { SALON } from '@/lib/salon';
@@ -17,7 +18,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const bookingHref = pathname === '/book' ? '#scheduler' : '/book';
+  const onBookPage = pathname === '/book';
 
   useEffect(() => {
     if (menuOpen) dialog.current?.showModal();
@@ -39,16 +40,20 @@ export default function Header() {
       <header id="header">
         <div className="gold-accent-line" />
         <nav className="header-nav" aria-label="Main navigation">
-          <a href="/" aria-label={`${SALON.name} home`} className="header-logo">
+          <Link href="/" aria-label={`${SALON.name} home`} className="header-logo">
             <Image src="/images/logo-header.png" alt={SALON.name} width={400} height={400} priority sizes="(min-width: 768px) 88px, 64px" />
-          </a>
+          </Link>
           <div className="hidden md:flex items-center gap-6 lg:gap-10">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="header-link" aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</a>
+              <Link key={link.href} href={link.href} className="header-link" aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>
             ))}
           </div>
           <div className="flex items-center gap-3">
-            <a href={bookingHref} className="btn btn-primary btn-header-cta">Book Now</a>
+            {onBookPage ? (
+              <a href="#scheduler" className="btn btn-primary btn-header-cta">Book Now</a>
+            ) : (
+              <Link href="/book" className="btn btn-primary btn-header-cta">Book Now</Link>
+            )}
             <button ref={menuButton} type="button" className="menu-toggle md:hidden" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(true)}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
             </button>
@@ -59,15 +64,23 @@ export default function Header() {
         <button type="button" className="menu-close" onClick={() => setMenuOpen(false)} autoFocus>Close <span aria-hidden="true">×</span></button>
         <nav aria-label="Mobile navigation">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{link.label}</a>
+            <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{link.label}</Link>
           ))}
-          <a href={bookingHref} className="btn btn-primary" onClick={() => setMenuOpen(false)}>Book Now</a>
+          {onBookPage ? (
+            <a href="#scheduler" className="btn btn-primary" onClick={() => setMenuOpen(false)}>Book Now</a>
+          ) : (
+            <Link href="/book" className="btn btn-primary" onClick={() => setMenuOpen(false)}>Book Now</Link>
+          )}
         </nav>
       </dialog>
       <div className="header-spacer" aria-hidden="true" />
       <nav className="mobile-booking-bar" aria-label="Quick booking">
         <a href={`tel:${SALON.phoneE164}`} className="mobile-call">Call the studio</a>
-        <a href={bookingHref} className="btn btn-primary">Book Now</a>
+        {onBookPage ? (
+          <a href="#scheduler" className="btn btn-primary">Book Now</a>
+        ) : (
+          <Link href="/book" className="btn btn-primary">Book Now</Link>
+        )}
       </nav>
     </>
   );

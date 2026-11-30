@@ -2,8 +2,8 @@
 
 /**
  * Interactive booking UI: stylist filter pills, "help me choose"
- * questionnaire, recommendation panel, and the Acuity scheduler embed.
- * (Port of the interactive portion of the old book.astro page.)
+ * printed appointment-card questionnaire, recommendation panel,
+ * and the Acuity scheduler embed.
  */
 import { useEffect, useRef, useState } from 'react';
 import AcuityScheduler from './AcuityScheduler';
@@ -18,63 +18,145 @@ interface Props {
   embedBaseUrl: string;
 }
 
+type ServiceKey = 'haircut' | 'color' | 'both' | 'extras';
+
 interface Recommendation {
   name: string;
   key: string;
-  icon: string;
+  service: ServiceKey;
   reason: string;
 }
 
+/** Crisp 20px single-stroke editorial SVG icons (monochrome, aria-hidden). */
+function ServiceIcon({ service }: { service: ServiceKey }) {
+  switch (service) {
+    case 'haircut':
+      return (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="6" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+          <path d="M20 4 8.12 15.88" />
+          <path d="M14.47 14.48 20 20" />
+          <path d="M8.12 8.12 12 12" />
+        </svg>
+      );
+    case 'color':
+      return (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z" />
+          <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
+        </svg>
+      );
+    case 'both':
+      return (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 20 20 4" />
+          <path d="M7 17 5 15" />
+          <path d="M10 14 8 12" />
+          <path d="M13 11 11 9" />
+          <path d="M16 8 14 6" />
+          <path d="M19 5 17 3" />
+        </svg>
+      );
+    case 'extras':
+      return (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3 14.2 9.8 21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z" />
+        </svg>
+      );
+  }
+}
+
 // Stylist recommendations based on service
-const RECOMMENDATIONS: Record<string, Recommendation> = {
+const RECOMMENDATIONS: Record<ServiceKey, Recommendation> = {
   haircut: {
     name: 'Kim',
     key: 'kim',
-    icon: '✂️',
+    service: 'haircut',
     reason: '20 years of experience crafting the perfect cut',
   },
   color: {
     name: 'Alyssa',
     key: 'alyssa',
-    icon: '🎨',
+    service: 'color',
     reason: 'Our color specialist with an eye for stunning results',
   },
   both: {
     name: 'Virginia',
     key: 'virginia',
-    icon: '💫',
+    service: 'both',
     reason: 'Owner & master stylist for your full transformation',
   },
   extras: {
     name: 'Virginia',
     key: 'virginia',
-    icon: '✨',
+    service: 'extras',
     reason: 'An experienced choice for brow tinting and facial waxing',
   },
 };
 
-const SERVICE_CHOICES = [
+const SERVICE_CHOICES: readonly {
+  service: ServiceKey;
+  title: string;
+  subtitle: string;
+}[] = [
   {
     service: 'haircut',
-    icon: '✂️',
     title: 'Haircut or Styling',
     subtitle: 'Cut, trim, blowout, or special occasion',
   },
   {
     service: 'color',
-    icon: '🎨',
     title: 'Color Services',
     subtitle: 'Highlights, balayage, all-over color',
   },
   {
     service: 'both',
-    icon: '💇‍♀️',
     title: 'Both Cut & Color',
     subtitle: 'Full transformation',
   },
   {
     service: 'extras',
-    icon: '✨',
     title: 'Waxing or Brow Tint',
     subtitle: 'Eyebrow tinting and facial waxing',
   },
@@ -92,8 +174,12 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
   const [iframeSrc, setIframeSrc] = useState(embedBaseUrl);
   const schedulerRef = useRef<HTMLElement>(null);
+
   function scrollToScheduler() {
-    schedulerRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    schedulerRef.current?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
   }
 
   function updateScheduler(stylistKey: string) {
@@ -109,7 +195,7 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
     scrollToScheduler();
   }
 
-  function handleServiceChoice(service: string) {
+  function handleServiceChoice(service: ServiceKey) {
     const rec = RECOMMENDATIONS[service];
     if (!rec) return;
     setRecommendation(rec);
@@ -138,26 +224,24 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
   return (
     <div className="book-scope">
       {/* Compact Hero */}
-      <section className="pt-16 pb-8 px-6 relative overflow-hidden">
-        {/* Ambient decoration */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-[var(--color-gold)]/5 blur-3xl" />
+      <section className="pt-16 pb-8 px-6 relative">
         <div className="max-w-4xl mx-auto text-center relative">
-          <h1 className="display-lg mb-4 animate-fade-up" style={{ fontFamily: 'var(--font-display)', animationDelay: '0.1s' }}>
+          <h1 className="display-lg mb-4" style={{ fontFamily: 'var(--font-display)' }}>
             Book Your Appointment
           </h1>
-          <p className="text-lg text-[var(--color-taupe)] max-w-2xl mx-auto mb-6 animate-fade-up leading-relaxed" style={{ animationDelay: '0.2s' }}>
+          <p className="text-lg text-[var(--color-taupe)] max-w-2xl mx-auto mb-6 leading-relaxed">
             Select your stylist, or let us help you find the perfect match.
           </p>
 
-          <div className="max-w-2xl mx-auto mb-6 animate-fade-up" style={{ animationDelay: '0.25s' }}>
-            <p className="rounded-md border border-[var(--color-gold)]/30 bg-white/70 px-5 py-3 text-sm text-[var(--color-charcoal)] shadow-sm">
+          <div className="max-w-2xl mx-auto mb-6">
+            <p className="border border-[var(--color-gold)]/40 bg-white/80 px-5 py-3 text-sm text-[var(--color-charcoal)]">
               Want a text reminder? After entering your info, check Acuity&rsquo;s SMS reminder permission box.
               Confirmation still arrives by email.
             </p>
           </div>
 
           {/* Stylist quick-select buttons */}
-          <div className="flex flex-wrap justify-center gap-3 animate-fade-up" style={{ animationDelay: '0.3s' }}>
+          <div className="flex flex-wrap justify-center gap-3">
             <button
               type="button"
               data-stylist="all"
@@ -188,23 +272,36 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
             <button
               type="button"
               id="help-choose-btn"
-              className="filter-pill help-choose-pill"
+              className="filter-pill help-choose-pill inline-flex items-center gap-1.5"
               aria-label="Help me choose a stylist"
               onClick={() => setPanel('questionnaire')}
             >
-              <svg className="w-4 h-4 inline-block mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <path d="M12 17h.01" />
               </svg>
               Help me choose
             </button>
           </div>
 
-          {/* Questionnaire Panel (hidden by default) */}
-          <div id="questionnaire" className={`mt-8 animate-fade-up${panel !== 'questionnaire' ? ' hidden' : ''}`}>
-            <div className="max-w-md mx-auto bg-white rounded-2xl shadow-lg p-6 border border-[var(--color-cream-dark)]">
-              <h3 className="text-lg font-semibold mb-4 text-center" style={{ fontFamily: 'var(--font-display)' }}>
+          {/* Questionnaire Panel (flat inset-gold-hairline appointment card) */}
+          <div id="questionnaire" className={`mt-8${panel !== 'questionnaire' ? ' hidden' : ''}`}>
+            <div className="appointment-card max-w-md mx-auto">
+              <span className="eyebrow mb-2 text-center">Stylist Guide</span>
+              <h2 className="text-2xl font-medium mb-6 text-center" style={{ fontFamily: 'var(--font-display)' }}>
                 What brings you in today?
-              </h3>
+              </h2>
               <div className="grid gap-3">
                 {SERVICE_CHOICES.map((choice) => (
                   <button
@@ -214,7 +311,9 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
                     data-service={choice.service}
                     onClick={() => handleServiceChoice(choice.service)}
                   >
-                    <span className="choice-icon">{choice.icon}</span>
+                    <span className="choice-icon">
+                      <ServiceIcon service={choice.service} />
+                    </span>
                     <span className="choice-text">
                       <strong>{choice.title}</strong>
                       <small>{choice.subtitle}</small>
@@ -225,45 +324,59 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
               <button
                 type="button"
                 id="close-questionnaire"
-                className="mt-4 text-sm text-[var(--color-taupe)] hover:text-[var(--color-gold)] transition-colors"
+                className="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-2 text-sm text-[var(--color-taupe)] hover:text-[var(--color-gold-dark)] transition-colors"
                 onClick={() => setPanel('pills')}
               >
-                &larr; Back to all stylists
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M19 12H5" />
+                  <path d="m12 19-7-7 7-7" />
+                </svg>
+                Back to all stylists
               </button>
             </div>
           </div>
 
-          {/* Recommendation Panel (hidden by default) */}
-          <div id="recommendation" className={`mt-8 animate-fade-up${panel !== 'recommendation' ? ' hidden' : ''}`}>
-            <div className="max-w-md mx-auto bg-gradient-to-br from-[var(--color-gold)]/5 to-[var(--color-blush)]/5 rounded-2xl shadow-lg p-6 border border-[var(--color-gold)]/20">
-              <div className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--color-gold)]/10 flex items-center justify-center">
-                  <span className="text-2xl" id="rec-icon">{recommendation?.icon ?? '⭐'}</span>
-                </div>
-                <p className="text-sm text-[var(--color-taupe)] mb-2">We recommend</p>
-                <h3 id="rec-name" className="text-2xl font-semibold mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-                  {recommendation?.name ?? 'Virginia'}
-                </h3>
-                <p id="rec-reason" className="text-[var(--color-taupe)] text-sm mb-4">
-                  {recommendation?.reason ?? 'Perfect for your haircut needs'}
-                </p>
-                <button
-                  type="button"
-                  id="book-recommended"
-                  className="w-full py-3 px-6 bg-[var(--color-charcoal)] text-[var(--color-cream)] rounded-md font-medium hover:bg-[var(--color-charcoal)] transition-colors"
-                  onClick={bookRecommended}
-                >
-                  Book with <span id="rec-name-btn">{recommendation?.name ?? 'Virginia'}</span>
-                </button>
-                <button
-                  type="button"
-                  id="see-all-stylists"
-                  className="mt-3 text-sm text-[var(--color-taupe)] hover:text-[var(--color-gold)] transition-colors"
-                  onClick={() => setPanel('pills')}
-                >
-                  Or see all stylists
-                </button>
+          {/* Recommendation Panel (flat inset-gold-hairline appointment card) */}
+          <div id="recommendation" className={`mt-8${panel !== 'recommendation' ? ' hidden' : ''}`}>
+            <div className="appointment-card max-w-md mx-auto text-center">
+              <div className="w-12 h-12 mx-auto mb-4 border border-[var(--color-gold)] bg-[var(--color-cream-dark)] flex items-center justify-center text-[var(--color-gold-dark)]">
+                <span id="rec-icon">
+                  <ServiceIcon service={recommendation?.service ?? 'both'} />
+                </span>
               </div>
+              <p className="eyebrow mb-2">We recommend</p>
+              <h2 id="rec-name" className="text-3xl font-medium mb-3" style={{ fontFamily: 'var(--font-display)' }}>
+                {recommendation?.name ?? 'Virginia'}
+              </h2>
+              <p id="rec-reason" className="text-[var(--color-taupe)] text-sm mb-6 leading-relaxed">
+                {recommendation?.reason ?? 'Owner & master stylist for your full transformation'}
+              </p>
+              <button
+                type="button"
+                id="book-recommended"
+                className="btn btn-primary w-full"
+                onClick={bookRecommended}
+              >
+                Book with <span id="rec-name-btn">{recommendation?.name ?? 'Virginia'}</span>
+              </button>
+              <button
+                type="button"
+                id="see-all-stylists"
+                className="mt-3 inline-flex items-center justify-center min-h-11 px-3 text-sm text-[var(--color-taupe)] hover:text-[var(--color-gold-dark)] transition-colors"
+                onClick={() => setPanel('pills')}
+              >
+                Or see all stylists
+              </button>
             </div>
           </div>
         </div>

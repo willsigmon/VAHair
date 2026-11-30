@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 interface PriceItem {
   name: string;
   price: string;
@@ -22,7 +24,15 @@ export default function PriceList({ items, className = '' }: { items: readonly P
         );
         return (
           <li key={item.name}>
-            {item.href ? <a href={item.href} className="price-row">{row}</a> : <div className="price-row">{row}</div>}
+            {item.href ? (
+              item.href.startsWith('/') ? (
+                <Link href={item.href} className="price-row">{row}</Link>
+              ) : (
+                <a href={item.href} className="price-row">{row}</a>
+              )
+            ) : (
+              <div className="price-row">{row}</div>
+            )}
           </li>
         );
       })}

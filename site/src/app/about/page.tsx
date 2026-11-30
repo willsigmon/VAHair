@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import SmartBookButton from '@/components/booking/SmartBookButton';
 
@@ -225,9 +226,9 @@ export default function AboutPage() {
           <p className="text-xl text-[var(--color-taupe)] leading-relaxed mb-12 max-w-3xl mx-auto">
             With over 40 years of combined experience, we&apos;ve had the privilege of helping countless clients discover styles that make them feel like the best version of themselves.
           </p>
-          <a href="/book" className="btn btn-primary text-base px-10 py-4">
+          <Link href="/book" className="btn btn-primary text-base px-10 py-4">
             Book Your Appointment
-          </a>
+          </Link>
         </div>
       </section>
 
