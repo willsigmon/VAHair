@@ -12,6 +12,7 @@
     "test:seo": "node --test scripts/counter-seo.test.mjs"
   },
   "dependencies": {
+    "@sentry/nextjs": "^11.23.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",

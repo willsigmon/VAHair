@@ -30,3 +30,14 @@ Optional Acuity API credentials (API routes fall back to static data without the
 ACUITY_USER_ID=...
 ACUITY_API_KEY=...
 ```
+
+## Error monitoring (Sentry)
+
+- Project: `virginia-page` (org: `will-sigmon-media-company`, US region).
+- Environment variables:
+  - `NEXT_PUBLIC_SENTRY_DSN`: required to enable browser error reporting.
+  - `SENTRY_DSN`: optional server/edge DSN override (falls back to `NEXT_PUBLIC_SENTRY_DSN`). When no DSN is set, Sentry stays disabled without breaking builds or pages.
+  - `SENTRY_AUTH_TOKEN`: optional build-time token for uploading source maps and creating releases.
+- Sampling and privacy: error sample rate is 1.0, trace sample rate is 0.05, default PII collection is disabled (`dataCollection` disables user info, cookies, HTTP headers/bodies, query params, and stack frame variables), and session replay, profiling, and logs are disabled.
+- Filtering (`src/lib/sentry-filters.ts`): drops events from `localhost`, `127.0.0.1`, `.local`, common bots/crawlers/Lighthouse, browser extensions, third-party tag/analytics scripts, and common ResizeObserver, hydration, Script error, and AbortError noise.
+- Alert routing: alerts route to Cody, not email.
