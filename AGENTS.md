@@ -85,3 +85,6 @@ Every coding session — agent or human — runs this loop:
    an hour, add the lesson to this file in the same session — one bullet under
    the right section, committed to git. That's how this file gets good.
    That's how it stays good.
+
+- In booking smoke tests, have the ready iframe answer `acuity:init` instead of
+  posting on a timer. Hydration can otherwise miss the message and falsely time out.

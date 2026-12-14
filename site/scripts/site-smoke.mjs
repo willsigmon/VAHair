@@ -45,8 +45,14 @@ try {
   // Cross-origin fixtures never submit appointments or contact the salon.
   async function bookingCase({ mode, scriptFails = false, immediateError = false }) {
     const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    // A fixed delay can elapse before hydration. Reply to the real scheduler handshake instead.
+    const readyFrame = `<script>
+      addEventListener('message', ({ source, data, origin }) => {
+        if (source === parent && data === 'acuity:init') parent.postMessage('sizing:900', origin);
+      });
+    </script><p>Scheduler fixture</p>`;
     await p.route('https://embed.acuityscheduling.com/**', route => scriptFails ? route.abort() : route.fulfill({ contentType: 'application/javascript', body: '/* scheduler helper fixture */' }));
-    await p.route('https://app.acuityscheduling.com/**', route => immediateError ? route.abort() : route.fulfill({ contentType: 'text/html', body: mode === 'ready' ? '<script>setTimeout(()=>parent.postMessage("sizing:900", "*"),100)</script><p>Scheduler fixture</p>' : '<p>Silent error page</p>' }));
+    await p.route('https://app.acuityscheduling.com/**', route => immediateError ? route.abort() : route.fulfill({ contentType: 'text/html', body: mode === 'ready' ? readyFrame : '<p>Silent error page</p>' }));
     await p.goto(base + '/book');
     if (mode === 'ready' && !scriptFails) {
       await p.locator('#acuity-loader').waitFor({ state: 'detached' });
@@ -54,6 +60,7 @@ try {
       for (const [name, id] of [['Virginia', '13484734'], ['Kim', '13484780'], ['Alyssa', '13484805']]) {
         await p.getByRole('button', { name: `Book appointment with ${name}`, exact: true }).click();
         await p.locator('#acuity-loader').waitFor({ state: 'detached' });
+        assert.equal(await p.locator('.scheduler-fallback').count(), 0, name);
         const url = new URL(await p.locator('#acuity-embed').getAttribute('src'));
         assert.equal(url.searchParams.get('calendarID'), id);
         assert.equal(url.searchParams.get('owner'), '38274584');
@@ -77,6 +84,8 @@ try {
   await bookingCase({ mode: 'silent', immediateError: true });
 
   const nojs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  // This page has its own context. Disabling JS does not prevent iframe requests.
+  await nojs.route(/acuityscheduling\.com/, route => route.abort());
   await nojs.goto(base + '/services');
   assert.ok(await nojs.getByRole('heading', { name: 'Our Services', exact: true }).isVisible());
   assert.ok(await nojs.getByText("Women's Haircut", { exact: true }).isVisible());
