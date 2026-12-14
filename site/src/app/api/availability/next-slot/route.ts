@@ -3,8 +3,7 @@
  * Returns the next available time slot for an approved stylist calendar.
  *
  * Uses getAvailableDates() first (current month + next month if empty) and
- * queries getAvailableTimes() only for the first open date (1–2 Acuity calls
- * instead of a 14-day sequential waterfall).
+ * queries getAvailableTimes() only for the first open date.
  */
 
 import { rateLimit } from '@/lib/api/rateLimit';
@@ -18,7 +17,6 @@ import {
   availabilityCacheKey,
   CacheTTL,
   formatNextSlot,
-  getCurrentMonth,
   getNextMonth,
   getTodayYMD,
   PUBLIC_APPOINTMENT_TYPE_ID_SET,
@@ -132,7 +130,13 @@ export async function GET(request: Request) {
         let targetTypeId = requestedAppointmentTypeId;
 
         if (!targetTypeId) {
-          const appointmentTypes = await getAppointmentTypes();
+          // The About page asks for three calendars at once. Share the catalog
+          // read, not the choice of service or any of the resulting slots.
+          const { data: appointmentTypes } = await withCache(
+            'appointment-types:all',
+            getAppointmentTypes,
+            CacheTTL.IN_FLIGHT_ONLY
+          );
           const basicType = appointmentTypes.find(
             (apt) =>
               apt.active &&
@@ -148,7 +152,7 @@ export async function GET(request: Request) {
         }
 
         const todayYMD = getTodayYMD();
-        const currentMonth = getCurrentMonth();
+        const currentMonth = todayYMD.slice(0, 7);
 
         const pickFirstUpcomingDate = (dates: { date: string }[]) =>
           dates

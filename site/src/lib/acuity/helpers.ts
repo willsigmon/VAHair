@@ -26,15 +26,20 @@ import {
  */
 const SALON_TIME_ZONE = 'America/New_York';
 
-function formatYMD(date: Date, timeZone: string = SALON_TIME_ZONE): string {
-  // en-CA yields YYYY-MM-DD
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(date);
+// Construct each ICU formatter once per worker, only if used. Never cache a
+// formatted date: a cached appointment can change from Tomorrow to Today.
+function salonFormatter(locale: string, options: Intl.DateTimeFormatOptions) {
+  let formatter: Intl.DateTimeFormat;
+  return (date: Date) => {
+    formatter ??= new Intl.DateTimeFormat(locale, { ...options, timeZone: SALON_TIME_ZONE });
+    return formatter.format(date);
+  };
 }
+
+const formatYMD = salonFormatter('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
+const formatClock = salonFormatter('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+const formatWeekday = salonFormatter('en-US', { weekday: 'long' });
+const formatMonthDay = salonFormatter('en-US', { month: 'short', day: 'numeric' });
 
 function ymdToUtcMs(ymd: string): number {
   const [y, m, d] = ymd.split('-').map((n) => Number(n));
@@ -48,12 +53,7 @@ function ymdToUtcMs(ymd: string): number {
 /** Format time for display (e.g., "2:00 PM") */
 export function formatTime(isoString: string): string {
   const date = new Date(isoString);
-  return date.toLocaleTimeString('en-US', {
-    timeZone: SALON_TIME_ZONE,
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
+  return Number.isNaN(date.getTime()) ? 'Invalid Date' : formatClock(date);
 }
 
 /** Get relative day text (Today, Tomorrow, or day name) */
@@ -75,17 +75,7 @@ export function getRelativeDay(isoString: string): string {
     return 'Tomorrow';
   }
 
-  // Return day name for upcoming week
-  if (daysUntil <= 7) {
-    return date.toLocaleDateString('en-US', { timeZone: SALON_TIME_ZONE, weekday: 'long' });
-  }
-
-  // Otherwise return formatted date
-  return date.toLocaleDateString('en-US', {
-    timeZone: SALON_TIME_ZONE,
-    month: 'short',
-    day: 'numeric',
-  });
+  return daysUntil <= 7 ? formatWeekday(date) : formatMonthDay(date);
 }
 
 /** Create display text for next available slot */
