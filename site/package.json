@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
+    "bench:runtime": "node scripts/benchmark-runtime.mjs",
     "submit:indexnow": "node scripts/submit-indexnow.mjs",
     "test:browser": "node scripts/site-smoke.mjs",
     "test:seo": "node --test scripts/counter-seo.test.mjs"

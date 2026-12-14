@@ -17,11 +17,39 @@ function clean(value: string | null, fallback: string, max = 118) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
+// Seven interior pages plus the default card. Bound the cache because callers
+// can also supply custom text. A Blob, unlike a Response stream, is reusable.
+const MAX_CARDS = 8;
+const cards = new Map<string, { png: Promise<Blob>; headers: Headers }>();
+
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const title = clean(url.searchParams.get('title'), SITE.title, 76);
   const subtitle = clean(url.searchParams.get('description'), SITE.subtitle, 132);
+  const key = JSON.stringify([title, subtitle]);
+  let card = cards.get(key);
+  if (!card) {
+    const image = renderCard(title, subtitle);
+    if (process.env.NODE_ENV === 'development') return image;
 
+    // Share overlapping renders too, not just completed ones.
+    card = { png: image.blob(), headers: image.headers };
+    cards.set(key, card);
+    if (cards.size > MAX_CARDS) {
+      const oldest = cards.keys().next().value;
+      if (oldest !== undefined) cards.delete(oldest);
+    }
+  }
+
+  try {
+    return new Response(await card.png, { headers: card.headers });
+  } catch (error) {
+    if (cards.get(key) === card) cards.delete(key);
+    throw error;
+  }
+}
+
+function renderCard(title: string, subtitle: string) {
   return new ImageResponse(
     (
       <div
