@@ -41,7 +41,7 @@ export default function Header() {
         <div className="gold-accent-line" />
         <nav className="header-nav" aria-label="Main navigation">
           <Link href="/" aria-label={`${SALON.name} home`} className="header-logo">
-            <Image src="/images/logo-header.png" alt={SALON.name} width={400} height={400} priority sizes="(min-width: 768px) 88px, 64px" />
+            <Image src="/images/logo-header.png" alt={SALON.name} width={400} height={400} preload sizes="(min-width: 768px) 88px, 64px" />
           </Link>
           <div className="hidden md:flex items-center gap-6 lg:gap-10">
             {navLinks.map((link) => (

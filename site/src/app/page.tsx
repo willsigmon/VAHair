@@ -94,7 +94,8 @@ export default function HomePage() {
             src={heroImage}
             alt="Long blonde hair styled in loose waves"
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />
@@ -139,7 +140,7 @@ export default function HomePage() {
                 src={menuImage}
                 alt="A stylist in a cream linen dress blow-dries a client's hair in a bright salon with gold pendant lights and dried flowers"
                 fill
-                sizes="(min-width: 1024px) 50vw, 78vw"
+                sizes="(min-width: 1024px) min(50vw - 24px, 576px), calc((100vw - 48px) * 0.78)"
                 className="object-cover object-[center_60%]"
               />
             </div>
@@ -174,7 +175,7 @@ export default function HomePage() {
                     src={stylist.image}
                     alt={`Portrait of ${stylist.fullName}`}
                     fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
+                    sizes="(min-width: 768px) min(33vw, 400px), min(100vw - 48px, 416px)"
                     className={`object-cover ${stylist.imagePosition ?? ''}`.trim()}
                   />
                 </div>

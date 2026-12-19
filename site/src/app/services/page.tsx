@@ -15,6 +15,8 @@ export const metadata: Metadata = pageMetadata(
   'View starting prices for haircuts, color, highlights, styling, treatments, and facial waxing in downtown Rolesville, NC.'
 );
 
+const menuPhotoSizes = '(min-width: 1024px) 280px, 220px';
+
 interface MenuSectionProps {
   id: string;
   title: string;
@@ -77,7 +79,7 @@ export default function ServicesPage() {
         aside={
           <figure className="menu-photo menu-photo-tilt">
             <div className="relative aspect-[4/5]">
-              <Image src="/images/salon-styling.jpg" alt="A stylist blow-dries a client's hair at a styling station in a bright, cream-toned salon" fill sizes="(min-width: 1024px) 300px, 240px" className="object-cover object-[center_55%]" />
+              <Image src="/images/salon-styling.jpg" alt="A stylist blow-dries a client's hair at a styling station in a bright, cream-toned salon" fill sizes={menuPhotoSizes} className="object-cover object-[center_55%]" />
             </div>
           </figure>
         }
@@ -103,7 +105,7 @@ export default function ServicesPage() {
           <>
             <figure className="menu-photo">
               <div className="relative aspect-[4/5]">
-                <Image src="/images/alyssa.jpg" alt="Alyssa Valdes at Virginia Page & Co." fill sizes="(min-width: 1024px) 28vw, 80vw" className="object-cover object-[center_15%]" />
+                <Image src="/images/alyssa.jpg" alt="Alyssa Valdes at Virginia Page & Co." fill sizes={menuPhotoSizes} className="object-cover object-[center_15%]" />
               </div>
             </figure>
             <p className="menu-footnote">
