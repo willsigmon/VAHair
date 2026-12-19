@@ -43,7 +43,7 @@ export default function ContactPage() {
                     <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-2 block">Phone</span>
                     <a
                       href="tel:9196718353"
-                      className="text-3xl hover:text-[var(--color-gold)] transition-colors"
+                      className="inline-flex items-center min-h-11 text-3xl hover:text-[var(--color-gold-dark)] transition-colors"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
                       (919) 671-8353
@@ -57,7 +57,7 @@ export default function ContactPage() {
                     <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-2 block">Email</span>
                     <a
                       href="mailto:vacohairstudio@gmail.com"
-                      className="break-all text-xl sm:text-2xl hover:text-[var(--color-gold)] transition-colors"
+                      className="inline-flex items-center min-h-11 break-all text-xl sm:text-2xl hover:text-[var(--color-gold-dark)] transition-colors"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
                       vacohairstudio@gmail.com
@@ -141,7 +141,7 @@ export default function ContactPage() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-4 block">Send a Message</span>
-            <h2 className="text-3xl mb-4" style={{ fontFamily: 'var(--font-display)' }}>
+            <h2 id="contact-heading" className="text-3xl mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               Drop Us a Line
             </h2>
             <p className="text-[var(--color-taupe)]">

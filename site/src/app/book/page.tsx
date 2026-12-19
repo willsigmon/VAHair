@@ -33,7 +33,7 @@ export default function BookPage() {
           <div className="book-note">
             <h2>Questions?</h2>
             <p className="text-[var(--color-taupe)] mb-2">Give us a call</p>
-            <a href="tel:9196718353" className="text-2xl hover:text-[var(--color-gold-dark)] transition-colors" style={{ fontFamily: 'var(--font-display)' }}>
+            <a href="tel:9196718353" className="inline-flex items-center min-h-11 text-2xl hover:text-[var(--color-gold-dark)] transition-colors" style={{ fontFamily: 'var(--font-display)' }}>
               (919) 671-8353
             </a>
           </div>

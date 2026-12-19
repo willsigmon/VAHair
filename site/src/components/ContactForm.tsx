@@ -33,14 +33,29 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function ContactForm() {
+  const [ready, setReady] = useState(false);
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [turnstileReady, setTurnstileReady] = useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
+  const submittedFrom = useRef<Element | null>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+
+  // The endpoint accepts JSON only. Never let a native GET put a message in the URL.
+  useEffect(() => setReady(true), []);
+
+  useEffect(() => {
+    const feedback = feedbackRef.current;
+    // Enter can submit from a field. Do not interrupt someone who has since tabbed away.
+    if (feedback && (document.activeElement === document.body || document.activeElement === submittedFrom.current)) {
+      feedback.focus({ preventScroll: true });
+      feedback.scrollIntoView({ block: 'center' });
+    }
+  }, [status]);
 
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !turnstileReady) return;
@@ -65,6 +80,7 @@ export default function ContactForm() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === 'submitting') return;
+    submittedFrom.current = document.activeElement;
 
     const formData = new FormData(e.currentTarget);
     const payload = {
@@ -78,7 +94,7 @@ export default function ContactForm() {
 
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setStatus('error');
-      setErrorMessage('Please complete the verification check below before sending.');
+      setErrorMessage('Please complete the verification check above before sending.');
       return;
     }
 
@@ -126,7 +142,15 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    'w-full px-4 py-3 bg-white border border-[var(--color-blush)] text-[var(--color-charcoal)] focus:border-[var(--color-gold-dark)] focus-visible:outline-[3px] focus-visible:outline-[var(--color-gold-dark)] focus-visible:outline-offset-2 transition-[border-color,background-color] duration-200';
+    'w-full scroll-mt-10 scroll-mb-3 px-4 py-3 bg-white border border-[var(--color-taupe)] text-[var(--color-charcoal)] focus:border-[var(--color-gold-dark)] focus-visible:outline-[3px] focus-visible:outline-[var(--color-gold-dark)] focus-visible:outline-offset-2 transition-[border-color,background-color] duration-200';
+
+  const directContact = (
+    <p className="text-center text-sm text-[var(--color-taupe)]">
+      <a href={`tel:${SALON.phoneE164}`} className="underline underline-offset-4">Call</a> or{' '}
+      <a href={`sms:${SALON.phoneE164}`} className="underline underline-offset-4">text {SALON.phoneDisplay}</a>{' '}
+      or email <a href={`mailto:${SALON.email}`} className="underline underline-offset-4">{SALON.email}</a>.
+    </p>
+  );
 
   return (
     <>
@@ -138,7 +162,20 @@ export default function ContactForm() {
         />
       )}
 
-      <form ref={formRef} id="contact-form" className="space-y-6" onSubmit={handleSubmit} noValidate={false}>
+      {!ready && directContact}
+      <form
+        ref={formRef}
+        id="contact-form"
+        aria-labelledby="contact-heading"
+        method="post"
+        hidden={!ready}
+        className="space-y-6"
+        onSubmit={handleSubmit}
+        onFocus={({ target }) => {
+          // Native caret scrolling can leave the rest of the field behind the booking bar.
+          if (target.matches('input, textarea')) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }}
+      >
         {/* Honeypot field to filter automated spam */}
         <div className="sr-only" aria-hidden="true">
           <label htmlFor="website">Website</label>
@@ -234,6 +271,8 @@ export default function ContactForm() {
         {status === 'success' && (
           <div
             id="form-success"
+            ref={feedbackRef}
+            tabIndex={-1}
             role="status"
             aria-live="polite"
             className="appointment-card text-center py-6 px-6"
@@ -250,27 +289,13 @@ export default function ContactForm() {
         {status === 'error' && (
           <div
             id="form-error"
+            ref={feedbackRef}
+            tabIndex={-1}
             role="alert"
             className="bg-white border border-[var(--color-gold-dark)] p-6 text-center space-y-3"
           >
             <p className="text-[var(--color-charcoal)] font-medium">{errorMessage}</p>
-            <p className="text-sm text-[var(--color-taupe)]">
-              Call or text{' '}
-              <a
-                href={`tel:${SALON.phoneE164}`}
-                className="text-[var(--color-gold-dark)] underline underline-offset-4 hover:text-[var(--color-charcoal)]"
-              >
-                {SALON.phoneDisplay}
-              </a>{' '}
-              or email{' '}
-              <a
-                href={`mailto:${SALON.email}`}
-                className="text-[var(--color-gold-dark)] underline underline-offset-4 hover:text-[var(--color-charcoal)]"
-              >
-                {SALON.email}
-              </a>
-              .
-            </p>
+            {directContact}
           </div>
         )}
       </form>

@@ -185,7 +185,7 @@ export default function HomePage() {
                     href={stylist.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Book appointment with ${stylist.name} (opens in new window)`}
+                    aria-label={`Book with ${stylist.name} (opens in new window)`}
                     className="btn btn-outline stylist-book"
                   >
                     Book with {stylist.name}
@@ -238,10 +238,10 @@ export default function HomePage() {
               </address>
 
               <div className="space-y-4 mb-10">
-                <a href="tel:9196718353" className="block text-xl hover:text-[var(--color-gold)] transition-colors">
+                <a href="tel:9196718353" className="flex items-center min-h-11 text-xl hover:text-[var(--color-gold)] transition-colors">
                   (919) 671-8353
                 </a>
-                <a href="mailto:vacohairstudio@gmail.com" className="block text-xl hover:text-[var(--color-gold)] transition-colors">
+                <a href="mailto:vacohairstudio@gmail.com" className="flex items-center min-h-11 text-xl hover:text-[var(--color-gold)] transition-colors">
                   vacohairstudio@gmail.com
                 </a>
               </div>
@@ -278,7 +278,7 @@ export default function HomePage() {
           </div>
 
           <div className="text-center">
-            <a href="https://instagram.com/vahairco" target="_blank" rel="noopener noreferrer" className="btn btn-outline" aria-label="Follow Virginia Page & Co. on Instagram (opens in new window)">
+            <a href="https://instagram.com/vahairco" target="_blank" rel="noopener noreferrer" className="btn btn-outline" aria-label="Follow on Instagram (opens in new window)">
               Follow on Instagram
             </a>
           </div>

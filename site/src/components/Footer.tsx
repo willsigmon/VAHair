@@ -53,6 +53,7 @@ export default function Footer() {
             <nav className="space-y-3" aria-label="Footer navigation">
               <Link href="/about" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">About</Link>
               <Link href="/services" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Services</Link>
+              <Link href="/faq" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">FAQ</Link>
               <Link href="/contact" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Contact</Link>
               <Link href="/book" className="block text-[var(--color-cream)]/80 hover:text-[var(--color-gold)] transition-colors">Book Now</Link>
             </nav>
