@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { SALON } from '@/lib/salon';
 import { getAllStylists } from '@/lib/data/stylists';
 import { ACUITY_EMBED_BASE_URL } from '@/lib/acuity';
 import BookPageClient from '@/components/booking/BookPageClient';
@@ -7,7 +8,7 @@ import BookPageClient from '@/components/booking/BookPageClient';
 export const metadata: Metadata = pageMetadata(
   'Book Online | Virginia Page & Co. Hair Studio',
   '/book',
-  'Schedule your next hair appointment online. Choose your stylist and service for instant booking.'
+  `Choose your stylist and see available appointments in Rolesville, NC. You can also call or text ${SALON.phoneDisplay} to book.`
 );
 
 export default function BookPage() {

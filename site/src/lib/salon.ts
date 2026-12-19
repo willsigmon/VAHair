@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION } from '@/lib/seo';
 
 /**
- * Canonical salon facts. The layout's LocalBusiness schema, /llms.txt,
+ * Canonical salon facts. The homepage's LocalBusiness schema, /llms.txt,
  * /llms-full.txt, /.well-known/mcp.json and the WebMCP tools all read from here,
  * so contact details only change in one place.
  */
@@ -13,7 +13,6 @@ export interface OpeningHours {
 
 export const SALON = {
   name: SITE_NAME,
-  alternateName: 'Virginia & Co. Hair Studio',
   description: DEFAULT_DESCRIPTION,
   url: SITE_URL,
   phoneDisplay: '(919) 671-8353',

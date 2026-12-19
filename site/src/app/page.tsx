@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { DEFAULT_DESCRIPTION, pageMetadata } from '@/lib/seo';
+import { DEFAULT_DESCRIPTION, pageMetadata, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { SALON } from '@/lib/salon';
 import { getHomepageStylists } from '@/lib/data/stylists';
 import PriceList from '@/components/PriceList';
 import ReviewsCarousel from '@/components/ReviewsCarousel';
@@ -13,18 +14,84 @@ export const metadata: Metadata = pageMetadata(
   { animatedShare: true }
 );
 
+const heroImage = '/images/hero-2800.jpg';
+const menuImage = '/images/salon-styling.jpg';
+const featuredServices = [
+  { href: '/services#haircuts', name: 'Haircuts', detail: 'Cuts and styling', price: 'From $25+' },
+  { href: '/services#color', name: 'Hair Color', detail: 'Color, highlights & toning', price: 'From $75+' },
+  { href: '/services#extras', name: 'Finishing Touches', detail: 'Brow tinting & facial waxing', price: 'From $20' },
+];
+
+// Keep the salon and website graph with the photos, service menu and hours it describes.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['HairSalon', 'LocalBusiness'],
+      '@id': `${SITE_URL}/#salon`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/logo-header.png`,
+      image: [`${SITE_URL}${heroImage}`, `${SITE_URL}${menuImage}`],
+      description: DEFAULT_DESCRIPTION,
+      telephone: SALON.phoneE164,
+      email: SALON.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SALON.address.street,
+        addressLocality: SALON.address.city,
+        addressRegion: SALON.address.region,
+        postalCode: SALON.address.postalCode,
+        addressCountry: SALON.address.country,
+      },
+      geo: { '@type': 'GeoCoordinates', ...SALON.geo },
+      sameAs: SALON.social,
+      openingHoursSpecification: SALON.hours.map(({ day, opens, closes }) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: day,
+        opens,
+        closes,
+      })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Our Services',
+        url: SALON.pages.services,
+        itemListElement: featuredServices.map(({ name, href }) => ({
+          '@type': 'OfferCatalog',
+          name,
+          url: `${SITE_URL}${href}`,
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: DEFAULT_DESCRIPTION,
+      publisher: { '@id': `${SITE_URL}/#salon` },
+      inLanguage: 'en-US',
+    },
+  ],
+};
+
 export default function HomePage() {
   // Use centralized stylist data
   const stylists = getHomepageStylists();
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+      />
+
       {/* Hero Section - Full Viewport */}
       <section className="home-hero relative flex items-center justify-center">
         {/* Background */}
         <div className="absolute inset-0">
           <Image
-            src="/images/hero-2800.jpg"
+            src={heroImage}
             alt="Long blonde hair styled in loose waves"
             fill
             priority
@@ -69,7 +136,7 @@ export default function HomePage() {
           <figure className="home-menu-photo">
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
-                src="/images/salon-styling.jpg"
+                src={menuImage}
                 alt="A stylist in a cream linen dress blow-dries a client's hair in a bright salon with gold pendant lights and dried flowers"
                 fill
                 sizes="(min-width: 1024px) 50vw, 78vw"
@@ -86,14 +153,7 @@ export default function HomePage() {
               From precision cuts to stunning color transformations
             </p>
 
-            <PriceList
-              className="price-list-lg"
-              items={[
-                { href: '/services#haircuts', name: 'Haircuts', detail: 'Cuts and styling', price: 'From $25+' },
-                { href: '/services#color', name: 'Hair Color', detail: 'Color, highlights & toning', price: 'From $75+' },
-                { href: '/services#extras', name: 'Finishing Touches', detail: 'Brow tinting & facial waxing', price: 'From $20' },
-              ]}
-            />
+            <PriceList className="price-list-lg" items={featuredServices} />
 
             <Link href="/services" className="btn btn-outline mt-12">
               View Full Menu
