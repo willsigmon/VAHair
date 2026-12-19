@@ -35,7 +35,7 @@ export function pageMetadata(
 
   const shareImage = animatedShare
     ? { url: SHARE_POSTER_URL, alt: SHARE_POSTER_ALT }
-    : { url: ogImageURL.href, alt: `${title} social preview` };
+    : { url: ogImageURL.href, alt: `${title}. ${description}` };
 
   return {
     title,

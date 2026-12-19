@@ -173,13 +173,34 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
   const [panel, setPanel] = useState<'pills' | 'questionnaire' | 'recommendation'>('pills');
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
   const [iframeSrc, setIframeSrc] = useState(embedBaseUrl);
+  const helpButton = useRef<HTMLButtonElement>(null);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
+  const recommendationHeading = useRef<HTMLHeadingElement>(null);
   const schedulerRef = useRef<HTMLElement>(null);
+  const pendingFocus = useRef<HTMLElement | null>(null);
 
-  function scrollToScheduler() {
-    schedulerRef.current?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'start',
-    });
+  function focusTarget(target: HTMLElement | null) {
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    // The page's scroll-behavior already respects reduced motion.
+    target.scrollIntoView(target === schedulerRef.current
+      ? { block: 'start' }
+      : { block: 'nearest', behavior: 'instant' });
+  }
+
+  function changePanel(next: typeof panel, target: HTMLElement | null) {
+    pendingFocus.current = target;
+    setPanel(next);
+  }
+
+  // Wait for the previous panel to collapse before measuring the new focus target.
+  useEffect(() => {
+    focusTarget(pendingFocus.current);
+    pendingFocus.current = null;
+  }, [panel]);
+
+  function closeGuide() {
+    changePanel('pills', helpButton.current);
   }
 
   function updateScheduler(stylistKey: string) {
@@ -192,21 +213,20 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
 
   function selectStylist(stylistKey: string) {
     updateScheduler(stylistKey);
-    scrollToScheduler();
+    focusTarget(schedulerRef.current);
   }
 
   function handleServiceChoice(service: ServiceKey) {
     const rec = RECOMMENDATIONS[service];
     if (!rec) return;
     setRecommendation(rec);
-    setPanel('recommendation');
+    changePanel('recommendation', recommendationHeading.current);
   }
 
   function bookRecommended() {
     if (!recommendation) return;
     updateScheduler(recommendation.key);
-    setPanel('pills');
-    scrollToScheduler();
+    changePanel('pills', schedulerRef.current);
   }
 
   // Check for URL params to pre-select stylist
@@ -272,9 +292,12 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
             <button
               type="button"
               id="help-choose-btn"
+              ref={helpButton}
               className="filter-pill help-choose-pill inline-flex items-center gap-1.5"
               aria-label="Help me choose a stylist"
-              onClick={() => setPanel('questionnaire')}
+              aria-controls="questionnaire"
+              aria-expanded={panel === 'questionnaire'}
+              onClick={() => panel === 'questionnaire' ? closeGuide() : changePanel('questionnaire', questionHeading.current)}
             >
               <svg
                 width="16"
@@ -299,7 +322,7 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
           <div id="questionnaire" className={`mt-8${panel !== 'questionnaire' ? ' hidden' : ''}`}>
             <div className="appointment-card max-w-md mx-auto">
               <span className="eyebrow mb-2 text-center">Stylist Guide</span>
-              <h2 className="text-2xl font-medium mb-6 text-center" style={{ fontFamily: 'var(--font-display)' }}>
+              <h2 ref={questionHeading} tabIndex={-1} className="text-2xl font-medium mb-6 text-center" style={{ fontFamily: 'var(--font-display)' }}>
                 What brings you in today?
               </h2>
               <div className="grid gap-3">
@@ -325,7 +348,7 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
                 type="button"
                 id="close-questionnaire"
                 className="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-2 text-sm text-[var(--color-taupe)] hover:text-[var(--color-gold-dark)] transition-colors"
-                onClick={() => setPanel('pills')}
+                onClick={closeGuide}
               >
                 <svg
                   width="16"
@@ -355,7 +378,7 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
                 </span>
               </div>
               <p className="eyebrow mb-2">We recommend</p>
-              <h2 id="rec-name" className="text-3xl font-medium mb-3" style={{ fontFamily: 'var(--font-display)' }}>
+              <h2 id="rec-name" ref={recommendationHeading} tabIndex={-1} aria-describedby="rec-reason" className="text-3xl font-medium mb-3" style={{ fontFamily: 'var(--font-display)' }}>
                 {recommendation?.name ?? 'Virginia'}
               </h2>
               <p id="rec-reason" className="text-[var(--color-taupe)] text-sm mb-6 leading-relaxed">
@@ -373,7 +396,7 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
                 type="button"
                 id="see-all-stylists"
                 className="mt-3 inline-flex items-center justify-center min-h-11 px-3 text-sm text-[var(--color-taupe)] hover:text-[var(--color-gold-dark)] transition-colors"
-                onClick={() => setPanel('pills')}
+                onClick={closeGuide}
               >
                 Or see all stylists
               </button>
@@ -383,7 +406,7 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
       </section>
 
       {/* Acuity Embed */}
-      <section ref={schedulerRef} className="pb-12 px-6 bg-[var(--color-cream)]" id="scheduler">
+      <section ref={schedulerRef} className="pb-12 px-6 bg-[var(--color-cream)]" id="scheduler" tabIndex={-1} aria-label="Appointment scheduler">
         <div className="max-w-5xl mx-auto">
           <AcuityScheduler src={iframeSrc} />
         </div>

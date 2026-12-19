@@ -10,7 +10,6 @@ import Footer from '@/components/Footer';
 import ConversionTracking from '@/components/ConversionTracking';
 import RevealObserver from '@/components/RevealObserver';
 import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION } from '@/lib/seo';
-import { SALON } from '@/lib/salon';
 import WebMcpProvider from '@/components/agent/WebMcpProvider';
 
 const displayFont = Cormorant_Garamond({
@@ -57,83 +56,11 @@ export const viewport: Viewport = {
   themeColor: '#FAF7F2',
 };
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': ['HairSalon', 'LocalBusiness'],
-      '@id': `${SITE_URL}/#salon`,
-      name: SITE_NAME,
-      alternateName: SALON.alternateName,
-      url: SITE_URL,
-      logo: `${SITE_URL}/images/logo-header.png`,
-      image: [`${SITE_URL}/images/hero.jpg`, `${SITE_URL}/images/salon.jpg`],
-      description: DEFAULT_DESCRIPTION,
-      telephone: SALON.phoneE164,
-      email: SALON.email,
-      priceRange: '$$',
-      currenciesAccepted: 'USD',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: SALON.address.street,
-        addressLocality: SALON.address.city,
-        addressRegion: SALON.address.region,
-        postalCode: SALON.address.postalCode,
-        addressCountry: SALON.address.country,
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: SALON.geo.latitude,
-        longitude: SALON.geo.longitude,
-      },
-      areaServed: [
-        { '@type': 'City', name: 'Rolesville' },
-        { '@type': 'AdministrativeArea', name: 'Wake County' },
-      ],
-      sameAs: [...SALON.social],
-      openingHoursSpecification: SALON.hours.map((h) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: h.day,
-        opens: h.opens,
-        closes: h.closes,
-      })),
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Salon services',
-        itemListElement: ['Haircuts', 'Hair color', 'Highlights', 'Hair styling', 'Hair treatments', 'Facial waxing'].map((name) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name,
-          },
-        })),
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      description: DEFAULT_DESCRIPTION,
-      publisher: { '@id': `${SITE_URL}/#salon` },
-      inLanguage: 'en-US',
-    },
-  ],
-};
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
         <link rel="dns-prefetch" href="https://app.acuityscheduling.com" />
-
-        {/* Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
-          }}
-        />
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} ${handFont.variable} min-h-screen flex flex-col`}>
         {/* Skip Navigation Link (Accessibility) */}

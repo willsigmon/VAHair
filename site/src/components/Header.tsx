@@ -17,7 +17,6 @@ export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const menuButton = useRef<HTMLButtonElement>(null);
   const onBookPage = pathname === '/book';
 
   useEffect(() => {
@@ -41,7 +40,7 @@ export default function Header() {
         <div className="gold-accent-line" />
         <nav className="header-nav" aria-label="Main navigation">
           <Link href="/" aria-label={`${SALON.name} home`} className="header-logo">
-            <Image src="/images/logo-header.png" alt={SALON.name} width={400} height={400} priority sizes="(min-width: 768px) 88px, 64px" />
+            <Image src="/images/logo-header.png" alt={SALON.name} width={400} height={400} preload sizes="(min-width: 768px) 88px, 64px" />
           </Link>
           <div className="hidden md:flex items-center gap-6 lg:gap-10">
             {navLinks.map((link) => (
@@ -54,20 +53,20 @@ export default function Header() {
             ) : (
               <Link href="/book" className="btn btn-primary btn-header-cta">Book Now</Link>
             )}
-            <button ref={menuButton} type="button" className="menu-toggle md:hidden" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(true)}>
+            <button type="button" className="menu-toggle md:hidden" aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(true)}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
             </button>
           </div>
         </nav>
       </header>
-      <dialog ref={dialog} id="mobile-navigation" className="mobile-navigation" aria-label="Navigation menu" onCancel={() => setMenuOpen(false)} onClose={() => { setMenuOpen(false); menuButton.current?.focus(); }}>
+      <dialog ref={dialog} id="mobile-navigation" className="mobile-navigation" aria-label="Navigation menu" onClose={() => setMenuOpen(false)}>
         <button type="button" className="menu-close" onClick={() => setMenuOpen(false)} autoFocus>Close <span aria-hidden="true">×</span></button>
         <nav aria-label="Mobile navigation">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{link.label}</Link>
           ))}
           {onBookPage ? (
-            <a href="#scheduler" className="btn btn-primary" onClick={() => setMenuOpen(false)}>Book Now</a>
+            <a href="#scheduler" className="btn btn-primary" onClick={() => dialog.current?.close()}>Book Now</a>
           ) : (
             <Link href="/book" className="btn btn-primary" onClick={() => setMenuOpen(false)}>Book Now</Link>
           )}

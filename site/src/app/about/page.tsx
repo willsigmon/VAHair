@@ -10,6 +10,9 @@ export const metadata: Metadata = pageMetadata(
   'Meet Virginia, Kim, and Alyssa - over 40 years combined experience bringing out your best look in Rolesville, NC.'
 );
 
+// The 1280px grid has 24px page gutters and a 64px desktop gap.
+const portraitSizes = '(min-width: 1024px) min(50vw - 56px, 608px), calc(100vw - 48px)';
+
 export default function AboutPage() {
   const virginiaYears = new Date().getFullYear() - 2009;
 
@@ -39,7 +42,9 @@ export default function AboutPage() {
                 src="/images/virginia.jpg"
                 alt="Virginia Page Watkins"
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                loading="eager"
+                fetchPriority="high"
+                sizes={portraitSizes}
                 className="object-cover object-[center_20%]"
               />
             </div>
@@ -107,7 +112,7 @@ export default function AboutPage() {
                 src="/images/kim.jpg"
                 alt="Kim Latham"
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes={portraitSizes}
                 className="object-cover object-[center_25%]"
               />
             </div>
@@ -125,7 +130,7 @@ export default function AboutPage() {
                 src="/images/alyssa.jpg"
                 alt="Alyssa Valdes at Virginia Page & Co."
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes={portraitSizes}
                 className="object-cover object-[center_15%]"
               />
             </div>
