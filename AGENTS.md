@@ -88,3 +88,5 @@ Every coding session — agent or human — runs this loop:
 
 - In booking smoke tests, have the ready iframe answer `acuity:init` instead of
   posting on a timer. Hydration can otherwise miss the message and falsely time out.
+- For axe checks, create the page with `context.newPage()` after `browser.newContext()`;
+  Playwright's `browser.newPage()` shortcut prevents axe from opening its analysis page.
