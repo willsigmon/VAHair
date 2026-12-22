@@ -22,7 +22,7 @@ export default function BookPage() {
       <link rel="preconnect" href="https://app.acuityscheduling.com" />
 
       <BookPageClient
-        stylists={stylists.map((s) => ({ id: s.id, name: s.name }))}
+        stylists={stylists.map((s) => ({ id: s.id, name: s.name, note: s.note }))}
         embedBaseUrl={ACUITY_EMBED_BASE_URL}
       />
 

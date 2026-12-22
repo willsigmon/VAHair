@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import ContactForm from '@/components/ContactForm';
+import { SALON } from '@/lib/salon';
 
 export const metadata: Metadata = pageMetadata(
   'Contact & Hours | Virginia Page & Co. Hair Studio',
@@ -16,12 +17,11 @@ export default function ContactPage() {
       <section className="pt-20 pb-28 px-6 relative overflow-hidden">
         {/* Ambient decoration */}
         <div className="max-w-4xl mx-auto text-center relative">
-          <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-4 block">Get in Touch</span>
           <h1 className="display-lg mb-8" style={{ fontFamily: 'var(--font-display)' }}>
             Contact Us
           </h1>
           <p className="text-xl text-[var(--color-taupe)] max-w-2xl mx-auto leading-relaxed">
-            We&apos;d love to hear from you. Reach out or stop by!
+            Call or text to book or ask a question, send a message below, or stop by downtown Rolesville.
           </p>
         </div>
       </section>
@@ -40,14 +40,17 @@ export default function ContactPage() {
                 {/* Phone */}
                 <div className="contact-entry">
                   <div>
-                    <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-2 block">Phone</span>
+                    <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-2 block">Call or text</span>
                     <a
-                      href="tel:9196718353"
-                      className="text-3xl hover:text-[var(--color-gold)] transition-colors"
+                      href={`tel:${SALON.phoneE164}`}
+                      className="inline-flex items-center min-h-11 text-3xl hover:text-[var(--color-gold-dark)] transition-colors"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
-                      (919) 671-8353
+                      {SALON.phoneDisplay}
                     </a>
+                    <div>
+                      <a href={`sms:${SALON.phoneE164}`} className="text-link">Send a text</a>
+                    </div>
                   </div>
                 </div>
 
@@ -56,11 +59,11 @@ export default function ContactPage() {
                   <div>
                     <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-2 block">Email</span>
                     <a
-                      href="mailto:vacohairstudio@gmail.com"
-                      className="break-all text-xl sm:text-2xl hover:text-[var(--color-gold)] transition-colors"
+                      href={`mailto:${SALON.email}`}
+                      className="inline-flex items-center min-h-11 break-all text-xl sm:text-2xl hover:text-[var(--color-gold-dark)] transition-colors"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
-                      vacohairstudio@gmail.com
+                      {SALON.email}
                     </a>
                   </div>
                 </div>

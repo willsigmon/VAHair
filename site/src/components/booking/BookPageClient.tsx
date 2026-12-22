@@ -11,6 +11,7 @@ import AcuityScheduler from './AcuityScheduler';
 interface StylistOption {
   id: number;
   name: string;
+  note?: string;
 }
 
 interface Props {
@@ -220,6 +221,10 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
   }, []);
 
   const pillsHidden = panel !== 'pills';
+  const noteFor = (key: string) => {
+    const stylist = stylists.find((s) => s.name.toLowerCase() === key);
+    return stylist?.note ? `${stylist.name}: ${stylist.note.toLowerCase()}.` : '';
+  };
 
   return (
     <div className="book-scope">
@@ -230,15 +235,8 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
             Book Your Appointment
           </h1>
           <p className="text-lg text-[var(--color-taupe)] max-w-2xl mx-auto mb-6 leading-relaxed">
-            Select your stylist, or let us help you find the perfect match.
+            Pick a stylist to see their times, or tap Help me choose.
           </p>
-
-          <div className="max-w-2xl mx-auto mb-6">
-            <p className="border border-[var(--color-gold)]/40 bg-white/80 px-5 py-3 text-sm text-[var(--color-charcoal)]">
-              Want a text reminder? After entering your info, check Acuity&rsquo;s SMS reminder permission box.
-              Confirmation still arrives by email.
-            </p>
-          </div>
 
           {/* Stylist quick-select buttons */}
           <div className="flex flex-wrap justify-center gap-3">
@@ -294,6 +292,15 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
               Help me choose
             </button>
           </div>
+
+          <p className="mt-3 text-sm text-[var(--color-charcoal)]" aria-live="polite">
+            {pillsHidden ? '' : noteFor(activeStylist)}
+          </p>
+
+          <p className="mt-3 max-w-xl mx-auto text-sm text-[var(--color-taupe)]">
+            Want a text reminder? After entering your info, check Acuity&rsquo;s SMS reminder permission box.
+            Confirmation still arrives by email.
+          </p>
 
           {/* Questionnaire Panel (flat inset-gold-hairline appointment card) */}
           <div id="questionnaire" className={`mt-8${panel !== 'questionnaire' ? ' hidden' : ''}`}>
@@ -361,6 +368,9 @@ export default function BookPageClient({ stylists, embedBaseUrl }: Props) {
               <p id="rec-reason" className="text-[var(--color-taupe)] text-sm mb-6 leading-relaxed">
                 {recommendation?.reason ?? 'Owner & master stylist for your full transformation'}
               </p>
+              {recommendation && noteFor(recommendation.key) && (
+                <p className="-mt-3 mb-6 text-sm text-[var(--color-charcoal)]">{noteFor(recommendation.key)}</p>
+              )}
               <button
                 type="button"
                 id="book-recommended"

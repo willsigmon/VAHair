@@ -17,12 +17,11 @@ export default function FaqPage() {
       <section className="pt-20 pb-28 px-6 relative overflow-hidden">
         {/* Ambient decoration */}
         <div className="max-w-4xl mx-auto text-center relative" data-reveal>
-          <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-4 block">Help Center</span>
           <h1 className="display-lg mb-8" style={{ fontFamily: 'var(--font-display)' }}>
             Frequently Asked Questions
           </h1>
           <p className="text-xl text-[var(--color-taupe)] max-w-2xl mx-auto leading-relaxed">
-            Everything you need to know about visiting our salon.
+            Booking, hours, pricing, and cancellations.
           </p>
         </div>
       </section>
