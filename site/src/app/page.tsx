@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { DEFAULT_DESCRIPTION, pageMetadata } from '@/lib/seo';
 import { getHomepageStylists } from '@/lib/data/stylists';
+import { SALON } from '@/lib/salon';
 import PriceList from '@/components/PriceList';
 import ReviewsCarousel from '@/components/ReviewsCarousel';
 
@@ -36,8 +37,8 @@ export default function HomePage() {
 
         {/* Content */}
         <div className="hero-copy relative z-10 text-center px-6 max-w-5xl">
-          <p className="text-lg md:text-xl tracking-widest uppercase mb-6 hero-text-shadow">
-            Rolesville, NC
+          <p className="hero-place tracking-widest uppercase mb-6 hero-text-shadow">
+            Hair studio in Rolesville, NC
           </p>
           <h1 className="display-xl mb-6 hero-text-shadow leading-[0.9]" style={{ fontFamily: 'var(--font-display)' }}>
             <span className="italic font-light">If it makes you</span><br />
@@ -46,9 +47,12 @@ export default function HomePage() {
           <p className="text-4xl md:text-6xl font-light tracking-wide mb-12" style={{ fontFamily: 'var(--font-display)' }}>
             <span className="hero-signoff">Do it.</span>
           </p>
-          <div>
-            <Link href="/book" className="btn btn-primary btn-hero-cta bg-[var(--color-cream)] text-[var(--color-charcoal)] border-[var(--color-cream)] hover:bg-[var(--color-gold)] hover:border-[var(--color-gold)] text-base px-8 py-4">
+          <div className="flex flex-col items-center">
+            <Link href="/book" className="btn btn-cream text-base px-8 py-4">
               Book Now
+            </Link>
+            <Link href="/services" className="hero-link hero-text-shadow">
+              See services and prices
             </Link>
           </div>
         </div>
@@ -83,7 +87,7 @@ export default function HomePage() {
             <span className="eyebrow">Our Services</span>
             <h2 className="display-md mb-4">Crafted with care, tailored to you</h2>
             <p className="text-[var(--color-taupe)] text-lg mb-10">
-              From precision cuts to stunning color transformations
+              Starting prices. Your stylist confirms the final price at your consultation.
             </p>
 
             <PriceList
@@ -120,6 +124,10 @@ export default function HomePage() {
                 </div>
                 <div className="stylist-caption">
                   <h3>{stylist.name}</h3>
+                  <p className="stylist-summary">
+                    {[stylist.specialty, stylist.experience].filter(Boolean).join(' · ')}
+                    {stylist.note && <small>{stylist.note}</small>}
+                  </p>
                   <a
                     href={stylist.bookingUrl}
                     target="_blank"
@@ -133,6 +141,9 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          <p className="mt-10">
+            <Link href="/about" className="text-link">Meet the stylists</Link>
+          </p>
         </div>
       </section>
 
@@ -177,11 +188,11 @@ export default function HomePage() {
               </address>
 
               <div className="space-y-4 mb-10">
-                <a href="tel:9196718353" className="block text-xl hover:text-[var(--color-gold)] transition-colors">
-                  (919) 671-8353
+                <a href={`tel:${SALON.phoneE164}`} className="flex items-center min-h-11 text-xl hover:text-[var(--color-gold)] transition-colors">
+                  {SALON.phoneDisplay}
                 </a>
-                <a href="mailto:vacohairstudio@gmail.com" className="block text-xl hover:text-[var(--color-gold)] transition-colors">
-                  vacohairstudio@gmail.com
+                <a href={`mailto:${SALON.email}`} className="flex items-center min-h-11 text-xl hover:text-[var(--color-gold)] transition-colors">
+                  {SALON.email}
                 </a>
               </div>
 
@@ -229,14 +240,19 @@ export default function HomePage() {
         <div className="max-w-3xl mx-auto relative" data-reveal>
           <div className="divider mx-auto mb-8" />
           <h2 className="display-lg mb-8 text-balance" style={{ fontFamily: 'var(--font-display)' }}>
-            Ready for your transformation?
+            Ready to book?
           </h2>
           <p className="text-xl text-[var(--color-taupe)] mb-12 max-w-xl mx-auto">
-            Book your appointment today and let us help you feel beautiful.
+            Choose your stylist and time online, or call or text the studio.
           </p>
-          <Link href="/book" className="btn btn-primary text-base px-10 py-4">
-            Book Your Appointment
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/book" className="btn btn-primary text-base px-10 py-4">
+              Book Your Appointment
+            </Link>
+            <a href={`tel:${SALON.phoneE164}`} className="btn btn-outline text-base px-10 py-4">
+              Call {SALON.phoneDisplay}
+            </a>
+          </div>
         </div>
       </section>
     </>

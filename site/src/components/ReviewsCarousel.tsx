@@ -97,7 +97,7 @@ export default function ReviewsCarousel() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Read all our reviews on Google (opens in new window)"
-          className="reviews-carousel-all"
+          className="reviews-carousel-all inline-flex items-center min-h-11"
         >
           Read all our reviews on Google
         </a>

@@ -270,6 +270,18 @@ select:focus-visible,
   color: var(--color-cream);
 }
 
+/* Light button for photos and charcoal bands */
+.btn-cream {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-cream);
+}
+
+.btn-cream:hover {
+  background: var(--color-gold-light);
+  border-color: var(--color-gold-light);
+}
+
 .btn-outline-directions-on-dark {
   background: transparent;
   color: var(--color-cream);
@@ -447,6 +459,12 @@ select:focus-visible,
       color-mix(in srgb, var(--color-gold-light) 14%, transparent),
       transparent 70%
     ),
+    radial-gradient(
+      closest-side,
+      rgba(45, 42, 38, 0.56),
+      rgba(45, 42, 38, 0.34) 68%,
+      transparent
+    ),
     linear-gradient(180deg, rgba(45, 42, 38, 0.44), rgba(45, 42, 38, 0.68));
 }
 
@@ -466,15 +484,21 @@ select:focus-visible,
   color: var(--color-gold-light);
 }
 
-.hero-copy .btn {
-  background: var(--color-cream);
-  color: var(--color-charcoal);
-  border-color: var(--color-cream);
+.hero-place {
+  font-size: clamp(0.875rem, 1.6vw, 1.25rem);
 }
 
-.hero-copy .btn:hover {
-  background: var(--color-gold-light);
-  border-color: var(--color-gold-light);
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.hero-copy a:focus-visible {
+  outline-color: var(--color-gold-light);
 }
 
 /* ================================================================
@@ -1029,6 +1053,15 @@ footer a[href^="mailto:"] {
     line-height: 1;
   }
 
+  .stylist-summary {
+    color: var(--color-taupe);
+  }
+
+  .stylist-summary small {
+    display: block;
+    font-size: 0.875rem;
+  }
+
   .stylist-book {
     width: 100%;
     margin-top: auto;
@@ -1260,14 +1293,6 @@ footer a[href^="mailto:"] {
 
   .mobile-booking-bar .btn {
     padding: 12px 16px;
-  }
-
-  .mobile-call {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 48px;
-    font-size: 14px;
   }
 
   .home-hero {

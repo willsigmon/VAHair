@@ -75,7 +75,7 @@ export default function Header() {
       </dialog>
       <div className="header-spacer" aria-hidden="true" />
       <nav className="mobile-booking-bar" aria-label="Quick booking">
-        <a href={`tel:${SALON.phoneE164}`} className="mobile-call">Call the studio</a>
+        <a href={`tel:${SALON.phoneE164}`} className="btn btn-outline">Call the studio</a>
         {onBookPage ? (
           <a href="#scheduler" className="btn btn-primary">Book Now</a>
         ) : (

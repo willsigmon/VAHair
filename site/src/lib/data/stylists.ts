@@ -16,6 +16,9 @@ export interface Stylist {
   image: string;
   role: string;
   experience?: string;
+  specialty?: string;
+  /** A limit a client should know before booking. */
+  note?: string;
   imagePosition?: string;
   bookingUrl: string;
 }
@@ -32,6 +35,7 @@ export const STYLISTS: Stylist[] = [
     image: '/images/virginia.jpg',
     role: '',
     experience: yearsSince(2009),
+    specialty: 'Owner',
     imagePosition: 'object-[center_20%]',
     bookingUrl: acuityBookingUrlForCalendar(13484734),
   },
@@ -52,6 +56,8 @@ export const STYLISTS: Stylist[] = [
     image: '/images/alyssa.jpg',
     role: '',
     experience: '6 years of experience',
+    specialty: 'Lived-in color and blonding',
+    note: "Adult women's hair services only",
     imagePosition: 'object-[center_15%]',
     bookingUrl: acuityBookingUrlForCalendar(13484805),
   },
