@@ -1292,14 +1292,17 @@ footer a[href^="mailto:"] {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 16px;
-    padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     background: var(--color-cream);
     border-top: 1px solid var(--color-blush);
   }
 
   .mobile-booking-bar .btn {
-    padding: 12px 16px;
+    padding: 12px 8px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
 
   .home-hero {
