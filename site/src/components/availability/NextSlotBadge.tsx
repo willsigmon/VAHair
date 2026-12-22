@@ -84,6 +84,9 @@ export default function NextSlotBadge({ calendarId, className = '' }: Props) {
     };
   }, [calendarId]);
 
+  // Nothing to report: hold the space, but don't show a label that looks like a button.
+  if (status === 'unavailable') return <div className="min-h-7" />;
+
   return (
     <div
       className={`next-slot-badge inline-flex items-center min-h-7 px-3 py-1 border border-[var(--color-blush)] bg-[var(--color-cream)] text-xs tabular-nums ${className}`.trim()}
@@ -100,13 +103,6 @@ export default function NextSlotBadge({ calendarId, className = '' }: Props) {
         <span className="inline-flex items-center gap-2 text-[var(--color-gold-dark)] font-medium">
           <span className="w-2 h-2 rounded-full bg-[var(--color-gold-dark)]" aria-hidden="true" />
           <span>Next open: {slot?.displayText ?? '—'}</span>
-        </span>
-      )}
-
-      {status === 'unavailable' && (
-        <span className="inline-flex items-center gap-2 text-[var(--color-taupe)]">
-          <span className="w-2 h-2 rounded-full bg-[var(--color-taupe)]/40" aria-hidden="true" />
-          <span>Check availability</span>
         </span>
       )}
     </div>

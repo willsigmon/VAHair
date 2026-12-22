@@ -19,7 +19,6 @@ export default function AboutPage() {
       <section className="pt-20 pb-28 px-6 relative overflow-hidden">
         {/* Ambient decoration */}
         <div className="max-w-4xl mx-auto text-center relative" data-reveal>
-          <span className="text-xs tracking-widest uppercase text-[var(--color-gold-dark)] mb-4 block">Our Story</span>
           <h1 className="display-lg mb-8" style={{ fontFamily: 'var(--font-display)' }}>
             Meet Your Stylists
           </h1>
@@ -133,7 +132,7 @@ export default function AboutPage() {
             {/* Content */}
             <div className="max-w-xl" data-reveal="right">
               <h2 className="text-4xl lg:text-5xl mb-6" style={{ fontFamily: 'var(--font-display)' }}>
-                Alyssa
+                Alyssa Valdes
               </h2>
               <div className="divider mb-8" />
 

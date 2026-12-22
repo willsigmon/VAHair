@@ -1069,6 +1069,13 @@ footer a[href^="mailto:"] {
   }
 
   /* Services page: heading in the margin, menu on the right */
+  .menu-jump {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 32px;
+    margin-top: 24px;
+  }
+
   .menu-section-grid {
     display: grid;
     grid-template-columns: 4fr 7fr;
@@ -1311,9 +1318,14 @@ footer a[href^="mailto:"] {
     padding-bottom: 64px;
   }
 
+  /* Page intros sit close to their content on a phone. */
   main section.pt-20 {
-    padding-top: 48px;
-    padding-bottom: 56px;
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+
+  main section.pt-20 + section {
+    padding-top: 40px;
   }
 
   .hours-panel {

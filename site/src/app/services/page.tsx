@@ -27,7 +27,7 @@ interface MenuSectionProps {
 /** One page of the printed menu: heading in the margin, prices on the right. */
 function MenuSection({ id, title, subtitle, aside, tone = 'plain', children }: MenuSectionProps) {
   return (
-    <section id={id} className={`menu-section py-24 px-6 scroll-mt-24${tone === 'tinted' ? ' bg-[var(--color-cream-dark)]' : ''}`}>
+    <section id={id} className={`menu-section py-24 px-6${tone === 'tinted' ? ' bg-[var(--color-cream-dark)]' : ''}`}>
       <div className="menu-section-grid max-w-6xl mx-auto">
         <header className="menu-section-head" data-reveal>
           <h2>{title}</h2>
@@ -59,8 +59,14 @@ export default function ServicesPage() {
           <span className="eyebrow">Menu</span>
           <h1 className="display-lg mb-8">Our Services</h1>
           <p className="text-xl text-[var(--color-taupe)] max-w-2xl leading-relaxed">
-            Cuts, color, styling, and finishing touches. Browse starting prices below; final pricing is discussed during your consultation.
+            Cuts, color, styling, and finishing touches. Browse starting prices below; final pricing is discussed during your consultation. Alyssa has her own price list.
           </p>
+          <nav className="menu-jump" aria-label="Price lists">
+            <a href="#haircuts" className="text-link">Haircuts</a>
+            <a href="#color" className="text-link">Hair Color</a>
+            <a href="#extras" className="text-link">Extras</a>
+            <a href="#alyssa" className="text-link">Alyssa&apos;s Services</a>
+          </nav>
         </div>
       </section>
 
@@ -148,7 +154,7 @@ export default function ServicesPage() {
           </p>
           <Link
             href="/book"
-            className="btn btn-primary bg-[var(--color-cream)] text-[var(--color-charcoal)] border-[var(--color-cream)] hover:bg-[var(--color-gold)] hover:border-[var(--color-gold)] text-base px-10 py-4"
+            className="btn btn-cream text-base px-10 py-4"
           >
             Book Your Appointment
           </Link>
