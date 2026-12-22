@@ -465,7 +465,7 @@ select:focus-visible,
       rgba(45, 42, 38, 0.34) 68%,
       transparent
     ),
-    linear-gradient(180deg, rgba(45, 42, 38, 0.44), rgba(45, 42, 38, 0.68));
+    linear-gradient(180deg, rgba(45, 42, 38, 0.5), rgba(45, 42, 38, 0.68));
 }
 
 .hero-copy {
@@ -1311,7 +1311,7 @@ footer a[href^="mailto:"] {
   }
 
   .hero-copy h1 {
-    font-size: clamp(3.3rem, 13vw, 5rem);
+    font-size: clamp(2.85rem, 13.5vw, 5rem);
   }
 
   main section.py-32,
